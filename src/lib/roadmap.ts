@@ -204,12 +204,16 @@ export function generateActionRoadmap(
     reportReference: "Chapter 6, Recommendation 10",
   });
 
+  const ownerPossessive = /s$/i.test(input.businessName.trim())
+    ? `${input.businessName.trim()}'`
+    : `${input.businessName.trim()}'s`;
+
   push({
     id: "account-security-audit",
     phase: "Week 7–12",
     pillar: "gbp",
     title: "Keep domain, Google profile, and social ownership under owner control",
-    actionStep: `Verify that your domain registrar, Google Business Profile primary owner email, and social accounts belong directly to ${input.businessName}'s owner with two-step verification enabled.`,
+    actionStep: `Verify that your domain registrar, Google Business Profile primary owner email, and social accounts belong directly to ${ownerPossessive} owner with two-step verification enabled.`,
     impact: "Medium",
     effort: "Low",
     reportReference: "Chapter 6, Recommendation 12 & Appendix C",

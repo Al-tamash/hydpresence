@@ -111,4 +111,13 @@ describe("generateActionRoadmap", () => {
     expect(roadmap.some((item) => item.id === "monthly-kpi-tracking")).toBe(true);
     expect(roadmap.some((item) => item.id === "account-security-audit")).toBe(true);
   });
+
+  it("formats possessive grammar cleanly for business names ending in s", () => {
+    const input = { ...baseOffline, businessName: "Edone Solutions" };
+    const breakdown = calculateAuditScore(input);
+    const roadmap = generateActionRoadmap(input, breakdown);
+    const securityTask = roadmap.find((item) => item.id === "account-security-audit");
+    expect(securityTask?.actionStep).toContain("Edone Solutions' owner");
+    expect(securityTask?.actionStep).not.toContain("Edone Solutions's");
+  });
 });

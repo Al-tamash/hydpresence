@@ -86,14 +86,24 @@ export default async function AuditDetailPage({
           <div>
             <dt className="text-xs text-muted">Website Status</dt>
             <dd className="mt-1 text-base font-semibold text-ink">
-              {audit.input.hasWebsite ? "Active" : "Offline"}
+              {!audit.input.hasWebsite
+                ? "Offline"
+                : audit.inspection
+                  ? audit.inspection.reachable
+                    ? `Live (HTTP ${audit.inspection.statusCode})`
+                    : "Unreachable"
+                  : "Active"}
             </dd>
             <p className="text-xs text-muted mt-0.5">
-              {audit.input.hasWebsite
-                ? audit.input.websiteHasHttps
-                  ? "HTTPS enabled"
-                  : "HTTPS missing"
-                : "No domain yet"}
+              {!audit.input.hasWebsite
+                ? "No domain yet"
+                : audit.inspection && !audit.inspection.reachable
+                  ? audit.inspection.statusCode
+                    ? `Returned HTTP ${audit.inspection.statusCode}`
+                    : "Could not reach site"
+                  : (audit.inspection?.httpsEnabled ?? audit.input.websiteHasHttps)
+                    ? "HTTPS enabled"
+                    : "HTTPS missing"}
             </p>
           </div>
           <div>
